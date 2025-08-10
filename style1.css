@@ -1,0 +1,86 @@
+/* General Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #e0f7fa, #e0f2f1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Heading */
+h2 {
+  color: #00695c;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+/* Form Styling */
+form#cropForm {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  width: 300px;
+  animation: slideInUp 1.2s ease-in-out;
+}
+
+/* Input Fields */
+form#cropForm input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #b2dfdb;
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+form#cropForm input:focus {
+  border-color: #26a69a;
+  box-shadow: 0 0 8px #26a69a88;
+  outline: none;
+}
+
+/* Button Style */
+form#cropForm button {
+  background-color: #26a69a;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form#cropForm button:hover {
+  background-color: #00796b;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

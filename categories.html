@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crop Categories - CropMarket India</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    ul li {
+      margin: 5px 0;
+      cursor: pointer;
+      color: #007bff;
+    }
+    ul li:hover {
+      text-decoration: underline;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: 80%;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    section {
+      margin-bottom: 30px;
+    }
+    #cropDetails {
+      display: none;
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      padding: 20px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      z-index: 999;
+      max-width: 400px;
+    }
+    #cropDetails h2 {
+      margin-top: 0;
+    }
+    #cropDetails button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .buy-btn {
+      background-color: #28a745;
+      color: white;
+    }
+    .close-btn {
+      background-color: #ccc;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🗂 All Crop Categories</h1>
+    <p>Select a category to explore crops. Click a crop name to view details.</p>
+
+    <input type="text" id="searchInput" placeholder="Search for a crop..." onkeyup="filterCrops()">
+
+    <!-- Categories -->
+    <section id="vegetables">
+      <h2>🥦 Vegetables</h2>
+      <ul>
+        <li onclick="showDetails('Tomato')">Tomato</li>
+        <li onclick="showDetails('Potato')">Potato</li>
+        <li onclick="showDetails('Onion')">Onion</li>
+        <li onclick="showDetails('Cauliflower')">Cauliflower</li>
+        <li onclick="showDetails('Brinjal')">Brinjal</li>
+      </ul>
+    </section>
+
+    <section id="fruits">
+      <h2>🍎 Fruits</h2>
+      <ul>
+        <li onclick="showDetails('Mango')">Mango</li>
+        <li onclick="showDetails('Banana')">Banana</li>
+        <li onclick="showDetails('Apple')">Apple</li>
+        <li onclick="showDetails('Orange')">Orange</li>
+        <li onclick="showDetails('Pineapple')">Pineapple</li>
+      </ul>
+    </section>
+
+    <section id="grains">
+      <h2>🌾 Grains</h2>
+      <ul>
+        <li onclick="showDetails('wheat')">Wheat</li>
+        <li onclick="showDetails('Paddy')">Rice</li>
+        <li onclick="showDetails('Maize')">Maize</li>
+        <li onclick="showDetails('Bajra')">Bajra</li>
+        <li onclick="showDetails('Barley')">Barley</li>
+      </ul>
+    </section>
+
+    <section id="spices">
+      <h2>🌶️ Spices</h2>
+      <ul>
+        <li onclick="showDetails('Turmeric')">Turmeric</li>
+        <li onclick="showDetails('Chili')">Chili</li>
+        <li onclick="showDetails('Pepper')">Pepper</li>
+        <li onclick="showDetails('Cumin')">Cumin</li>
+        <li onclick="showDetails('Coriander')">Coriander</li>
+      </ul>
+    </section>
+
+    <section id="others">
+      <h2>🧺 Others</h2>
+      <ul>
+        <li onclick="showDetails('Pulses')">Pulses</li>
+        <li onclick="showDetails('Groundnut')">Groundnut</li>
+        <li onclick="showDetails('Mustard')">Mustard</li>
+        <li onclick="showDetails('Oilseeds')">Oilseeds</li>
+        <li onclick="showDetails('Miscellaneous Crops')">Miscellaneous Crops</li>
+      </ul>
+    </section>
+
+    <a href="index.html" style="display:inline-block; margin-top: 20px;">🔙 Back to Home</a>
+  </div>
+
+  <!-- Modal for crop details -->
+  <div id="cropDetails">
+    <h2 id="cropTitle"></h2>
+    <p id="cropInfo"></p>
+    <button class="buy-btn" onclick="buyCrop()">Buy Now</button>
+    <button class="close-btn" onclick="closeDetails()">Close</button>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function filterCrops() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const items = document.querySelectorAll('ul li');
+      items.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(input) ? '' : 'none';
+      });
+    }
+
+    function showDetails(cropName) {
+      const crops = JSON.parse(localStorage.getItem("crops")) || [];
+      const match = crops.find(c => c.cropName.toLowerCase() === cropName.toLowerCase());
+
+      if (match) {
+        document.getElementById("cropTitle").textContent = match.cropName;
+        document.getElementById("cropInfo").innerHTML = `
+          <strong>Price:</strong> ₹${match.price}/kg<br>
+          <strong>Quantity:</strong> ${match.quantity} kg<br>
+          <strong>State:</strong> ${match.state}<br>
+          <strong>Farmer:</strong> ${match.farmerName}<br>
+          <strong>Contact:</strong> ${match.contact}
+        `;
+        document.getElementById("cropDetails").style.display = "block";
+        window.selectedCrop = match;
+      } else {
+        alert("No one has uploaded " + cropName + " yet.");
+      }
+    }
+
+    function buyCrop() {
+      if (window.selectedCrop) {
+        localStorage.setItem("selectedCrop", JSON.stringify({ crop: window.selectedCrop }));
+        window.location.href = "buy.html"; // or a different confirmation page
+      }
+    }
+
+    function closeDetails() {
+      document.getElementById("cropDetails").style.display = "none";
+    }
+  </script>
+</body>
+</html>

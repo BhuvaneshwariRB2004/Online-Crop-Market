@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Crop Market</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0fff0;
+      padding: 30px;
+      text-align: center;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 250px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+    #cropList {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .cropCard {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      width: 230px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .cropCard img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .cropCard button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .cropCard button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h2>Available Crops</h2>
+  <input type="text" id="stateSearch" placeholder="Search by State..." />
+
+  <div id="cropList"></div>
+
+  <script>
+    function loadCrops() {
+      const crops = JSON.parse(localStorage.getItem('crops')) || [];
+      displayCrops(crops);
+
+      document.getElementById('stateSearch').addEventListener('input', (e) => {
+        const state = e.target.value.toLowerCase();
+        const filtered = state
+          ? crops.filter(c => c.state.toLowerCase().includes(state))
+          : crops;
+        displayCrops(filtered);
+      });
+    }
+
+    function displayCrops(crops) {
+      const div = document.getElementById('cropList');
+      div.innerHTML = '';
+
+      if (crops.length === 0) {
+        div.innerHTML = '<p>No crops available.</p>';
+        return;
+      }
+
+      crops.forEach((crop, index) => {
+        div.innerHTML += `
+          <div class="cropCard">
+            <img src="${crop.image || 'https://via.placeholder.com/200x130'}" alt="Crop Image" />
+            <h3>${crop.name}</h3>
+            <p><strong>Price:</strong> ₹${crop.price}/kg</p>
+            <p><strong>Quantity:</strong> ${crop.quantity} kg</p>
+            <p><strong>State:</strong> ${crop.state}</p>
+            <button onclick="buyCrop(${index})">Buy</button>
+          </div>
+        `;
+      });
+    }
+
+    function buyCrop(index) {
+      const crops = JSON.parse(localStorage.getItem('crops')) || [];
+      const selectedCrop = crops[index];
+      localStorage.setItem('selectedCrop', JSON.stringify({ crop: selectedCrop, index }));
+      window.location.href = 'buy.html';
+    }
+
+    loadCrops();
+  </script>
+</body>
+</html>

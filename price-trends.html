@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📈 Crop Price Trends - CropMarket India</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📈 Crop Price Trends</h1>
+    <p>View historical price trends of popular crops in India.</p>
+
+    <canvas id="priceChart" width="400" height="200"></canvas>
+
+    <a href="index.html" style="margin-top: 20px; display: inline-block;">🔙 Back to Home</a>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const priceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+          {
+            label: 'Wheat (₹/quintal)',
+            data: [1800, 1850, 1820, 1900, 1950, 2000],
+            borderColor: 'orange',
+            fill: false
+          },
+          {
+            label: 'Rice (₹/quintal)',
+            data: [2100, 2150, 2120, 2180, 2200, 2250],
+            borderColor: 'green',
+            fill: false
+          },
+          {
+            label: 'Maize (₹/quintal)',
+            data: [1600, 1650, 1620, 1700, 1720, 1750],
+            borderColor: 'blue',
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          title: {
+            display: true,
+            text: 'Crop Price Trends (Jan - Jun)'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

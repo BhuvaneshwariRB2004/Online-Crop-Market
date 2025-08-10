@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | CropMarket India</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(to right, #d5d7d2, #9aee71);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 1rem;
+      color: #4CAF50;
+    }
+
+    input {
+      width: 90%;
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 0.7rem 1.2rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .toggle-link {
+      color: #4CAF50;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login to CropMarket</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required /><br />
+      <input type="password" id="password" placeholder="Password" required /><br />
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="toggle-link" onclick="showRegister()">New user? Register here</div>
+
+    <form id="registerForm" class="hidden">
+      <input type="text" id="newUsername" placeholder="New Username" required /><br />
+      <input type="password" id="newPassword" placeholder="New Password" required /><br />
+      <button type="button" onclick="registerUser()">Register</button>
+    </form>
+  </div>
+
+  <script>
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // Check stored credentials
+      const savedUser = localStorage.getItem('user');
+      const savedPass = localStorage.getItem('pass');
+
+      if (username === savedUser && password === savedPass) {
+        localStorage.setItem('isLoggedIn', 'true');
+        alert('Login successful!');
+        window.location.href = 'index.html';
+      } else {
+        alert('Invalid username or password.');
+      }
+    });
+
+    // Registration
+    function registerUser() {
+      const newUsername = document.getElementById('newUsername').value;
+      const newPassword = document.getElementById('newPassword').value;
+
+      localStorage.setItem('user', newUsername);
+      localStorage.setItem('pass', newPassword);
+      alert('Registered successfully! You can now login.');
+      document.getElementById('registerForm').classList.add('hidden');
+    }
+
+    function showRegister() {
+      document.getElementById('registerForm').classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

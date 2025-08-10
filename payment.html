@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .summary, .payment-box {
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .summary p {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+
+    .payment-methods label {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      font-size: 16px;
+      margin-top: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .success {
+      text-align: center;
+      font-size: 18px;
+      color: green;
+      margin-top: 20px;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>💳 Payment Page</h1>
+
+  <div class="summary">
+    <h2>Order Summary</h2>
+    <div id="orderItems"></div>
+    <p><strong>Total Amount:</strong> ₹<span id="grandTotal">0</span></p>
+  </div>
+
+  <div class="payment-box">
+    <h2>Select Payment Method</h2>
+
+    <div class="payment-methods">
+      <label><input type="radio" name="payment" value="PhonePe" checked> PhonePe</label>
+      <label><input type="radio" name="payment" value="Google Pay"> Google Pay</label>
+      <label><input type="radio" name="payment" value="Paytm"> Paytm</label>
+      <label><input type="radio" name="payment" value="Other UPI"> Other UPI</label>
+    </div>
+
+    <input type="text" id="upi" placeholder="Enter your UPI ID (e.g., example@upi)" required />
+    <button onclick="submitPayment()">Pay Now</button>
+
+    <div id="message" class="success"></div>
+    <a href="index.html" class="back-home" id="backHome" style="display: none;">🏠 Back to Home</a>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const orderItems = document.getElementById("orderItems");
+    const grandTotalEl = document.getElementById("grandTotal");
+    let total = 0;
+
+    function loadOrder() {
+      if (cart.length === 0) {
+        orderItems.innerHTML = "<p>Your cart is empty.</p>";
+        return;
+      }
+
+      cart.forEach(item => {
+        const price = parseInt(item.price.replace("₹", ""));
+        const itemTotal = price * item.qty;
+        total += itemTotal;
+
+        orderItems.innerHTML += `
+          <p>${item.name} x ${item.qty} = ₹${itemTotal}</p>
+        `;
+      });
+
+      grandTotalEl.innerText = total;
+    }
+
+    function submitPayment() {
+      const upiID = document.getElementById("upi").value.trim();
+      if (!upiID || !upiID.includes("@")) {
+        alert("Please enter a valid UPI ID.");
+        return;
+      }
+
+      const method = document.querySelector('input[name="payment"]:checked').value;
+      document.getElementById("message").innerText =
+        `✅ Payment of ₹${total} via ${method} successful!\nThank you for your order.`;
+
+      // Clear cart
+      localStorage.removeItem("cart");
+
+      // Disable button & show back home
+      document.querySelector("button").disabled = true;
+      document.getElementById("backHome").style.display = "block";
+    }
+
+    loadOrder();
+  </script>
+</body>
+</html>

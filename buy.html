@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Buy Crop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Crop Details</h1>
+
+    <div class="crop-details">
+      <img id="cropImg" src="" alt="Crop Image" width="300" />
+      <h2 id="cropName">Loading...</h2>
+      <p id="cropPrice"></p>
+
+      <button onclick="addToCart()">🛒 Add to Cart</button>
+    </div>
+
+    <a href="cart.html">🛒 Go to Cart</a>
+  </div>
+
+  <script>
+    // Load crop details from URL params
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const price = params.get("price");
+    const img = params.get("img");
+
+    // Set details
+    document.getElementById("cropName").innerText = name || "Unknown Crop";
+    document.getElementById("cropPrice").innerText = price || "₹0";
+    document.getElementById("cropImg").src = img ? "images/" + img : "images/default.jpg";
+    document.getElementById("cropImg").alt = name || "Crop Image";
+
+    function addToCart() {
+      const cropName = document.getElementById("cropName").innerText;
+      const cropPrice = document.getElementById("cropPrice").innerText;
+      const cropImg = document.getElementById("cropImg").src;
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(item => item.name === cropName);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name: cropName, price: cropPrice, img: cropImg, qty: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("✅ Added to cart!");
+    }
+  </script>
+</body>
+</html>

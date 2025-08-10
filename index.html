@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropMarket India</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>🌾 Welcome to CropMarket India</h1>
+    <p>Your platform to buy and sell fresh farm produce across India.</p>
+
+    
+
+    <!-- Card Section -->
+    <div class="card-container">
+      <a class="card" href="upload.html">
+        <h3>📤 Upload Crops</h3>
+        <p>Sell your harvested crops to buyers across India.</p>
+      </a>
+
+      <a class="card" href="market.html">
+        <h3>🛒 Browse Market</h3>
+        <p>View and purchase available crops by region.</p>
+      </a>
+      <a class="card" href="categories.html">
+  <h3>🗂 Crop Categories</h3>
+  <p>Explore Vegetables, Fruits, Grains, and more.</p>
+</a>
+
+
+      <a class="card" href="login.html">
+        <h3>👤 Login</h3>
+        <p>Re-login or switch user.</p>
+      </a>
+
+      <a class="card" href="price-trends.html">
+  <h3>📈 Price Trends</h3>
+  <p>Check crop prices across states.</p>
+</a>
+
+      <a class="card" href="orders.html">
+  <h3>📦 Orders</h3>
+  <p>Manage your crop orders and delivery status.</p>
+</a>
+
+
+      
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.removeItem('isLoggedIn');
+      window.location.href = 'login.html';
+    }
+  </script>
+  <!-- Logout Button -->
+    <button onclick="logout()" style="margin-top: 10px; background-color: #f44336; color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer;">
+      🚪 Logout
+    </button>
+</body>
+</html>
